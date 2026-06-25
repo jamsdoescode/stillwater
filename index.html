@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>STILLWATER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body style="font-family: 'DM Sans', system-ui, sans-serif">
+  <canvas id="world"></canvas>
+  <div id="grain"></div>
+
+  <div id="intro" aria-live="polite">
+    <p class="intro-line" data-delay="0" style="font-family: 'Libre Baskerville', Georgia, serif">close your eyes.</p>
+    <p class="intro-line" data-delay="1" style="font-family: 'Libre Baskerville', Georgia, serif">or don't.</p>
+    <p class="intro-line intro-emphasis" data-delay="2" style="font-family: 'DM Sans', system-ui, sans-serif">stay still.</p>
+    <div class="intro-pulse" aria-hidden="true"></div>
+  </div>
+
+  <div id="hud" hidden>
+    <header class="hud-top">
+      <span class="logo" style="font-family: 'DM Sans', system-ui, sans-serif">STILLWATER</span>
+      <span class="phase-label" id="phaseLabel" style="font-family: 'Libre Baskerville', Georgia, serif">dormant</span>
+    </header>
+
+    <aside class="hud-panel">
+      <div class="stat">
+        <span class="stat-key">breath</span>
+        <div class="stat-bar"><div class="stat-fill" id="breathFill"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-key">depth</span>
+        <span class="stat-val" id="depthVal">0m</span>
+      </div>
+      <div class="stat">
+        <span class="stat-key">entities</span>
+        <span class="stat-val" id="entityVal">0</span>
+      </div>
+    </aside>
+
+    <footer class="hud-bottom">
+      <p class="hint" id="hintText" style="font-family: 'Libre Baskerville', Georgia, serif">hold to breathe in · release to exhale · click to ripple</p>
+      <div class="mode-row">
+        <button class="mode-btn active" data-mode="ocean">ocean</button>
+        <button class="mode-btn" data-mode="ember">ember</button>
+        <button class="mode-btn" data-mode="void">void</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="cursor" aria-hidden="true"><span class="cursor-core"></span></div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
